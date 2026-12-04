@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="AgriAI Farmer Dashboard">
+
+    <title>AgriAI | Dashboard</title>
+
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Dashboard CSS -->
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     DASHBOARD APPLICATION
+====================================================== -->
+
+    <div class="dashboard-app">
+
+
+        <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+
+            <!-- Logo -->
+
+            <div class="sidebar-logo">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-icon">
+                        ✦
+                    </span>
+
+                    <span class="logo-text">
+                        Agri<span>AI</span>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- Farm selector -->
+
+            <div class="farm-selector">
+
+                <span class="farm-selector-label">
+                    ACTIVE FARM
+                </span>
+
+                <button class="farm-selector-btn" id="farmSelectorBtn">
+
+                    <span class="farm-avatar">
+                        GV
+                    </span>
+
+                    <span class="farm-info">
+
+                        <strong>
+                            Green Valley
+                        </strong>
+
+                        <small>
+                            24.8 hectares
+                        </small>
+
+                    </span>
+
+                    <span class="farm-arrow">
+                        ⌄
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav class="dashboard-nav">
+
+                <span class="nav-section-title">
+                    OVERVIEW
+                </span>
+
+
+                <a href="dashboard.html" class="dashboard-nav-link active">
+
+                    <span class="nav-icon">
+                        ▦
+                    </span>
+
+                    Dashboard
+
+                </a>
+
+
+                <span class="nav-section-title">
+                    FARM INTELLIGENCE
+                </span>
+
+
+                <a href="crop-recommendation.html" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        🌱
+                    </span>
+
+                    Crop Recommendation
+
+                </a>
+
+
+                <a href="crop-health.html" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        ◉
+                    </span>
+
+                    Crop Health
+
+                </a>
+
+
+                <a href="irrigation.html" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        💧
+                    </span>
+
+                    Smart Irrigation
+
+                </a>
+
+
+                <span class="nav-section-title">
+                    INSIGHTS
+                </span>
+
+
+                <a href="market.html" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        ₹
+                    </span>
+
+                    Market Prices
+
+                </a>
+
+
+                <a href="analytics.html" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        ↗
+                    </span>
+
+                    Farm Analytics
+
+                </a>
+
+            </nav>
+
+
+            <!-- Sidebar bottom -->
+
+            <div class="sidebar-bottom">
+
+                <a href="#" class="sidebar-help">
+
+                    <span>
+                        ?
+                    </span>
+
+                    Help & Support
+
+                </a>
+
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+                        AG
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>
+                            Farmer
+                        </strong>
+
+                        <small>
+                            Farm Manager
+                        </small>
+
+                    </div>
+
+                    <button class="user-menu-btn" aria-label="User menu">
+                        ⋮
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+        <main class="dashboard-main">
+
+
+            <!-- =============================================
+             TOP BAR
+        ============================================== -->
+
+            <header class="dashboard-header">
+
+
+                <button class="dashboard-menu-btn" id="dashboardMenuBtn" aria-label="Open dashboard menu">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+
+                <div class="dashboard-heading">
+
+                    <span>
+                        MONDAY, AUGUST 24, 2026
+                    </span>
+
+                    <h1>
+                        Good evening, Farmer.
+                    </h1>
+
+                </div>
+
+
+                <div class="dashboard-header-actions">
+
+
+                    <!-- Weather -->
+
+                    <div class="header-weather">
+
+                        <span class="weather-symbol">
+                            ☀️
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                27°C
+                            </strong>
+
+                            <small>
+                                Clear
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Notification -->
+
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notifications">
+
+                        🔔
+
+                        <span class="notification-dot">
+                        </span>
+
+                    </button>
+
+
+                    <!-- Profile -->
+
+                    <button class="header-avatar" aria-label="Profile">
+                        AG
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =============================================
+             DASHBOARD CONTENT
+        ============================================== -->
+
+            <div class="dashboard-content">
+
+
+                <!-- =========================================
+                 AI INSIGHT BANNER
+            ========================================== -->
+
+                <section class="ai-banner">
+
+                    <div class="ai-banner-icon">
+                        ✦
+                    </div>
+
+
+                    <div class="ai-banner-content">
+
+                        <span>
+                            AGRIAI INTELLIGENCE
+                        </span>
+
+                        <h2>
+                            Your farm is performing well.
+                        </h2>
+
+                        <p>
+                            Crop health is up 6.4% this week.
+                            Soil moisture is within the optimal
+                            range for your current crops.
+                        </p>
+
+                    </div>
+
+
+                    <a href="analytics.html" class="ai-banner-action">
+                        View analysis
+                        →
+                    </a>
+
+                </section>
+
+
+                <!-- =========================================
+                 KEY METRICS
+            ========================================== -->
+
+                <section class="metric-grid">
+
+
+                    <!-- Farm Health -->
+
+                    <article class="dashboard-card metric-card">
+
+                        <div class="metric-card-top">
+
+                            <div>
+
+                                <span class="card-label">
+                                    FARM HEALTH
+                                </span>
+
+                                <h3>
+                                    94%
+                                </h3>
+
+                            </div>
+
+                            <div class="metric-card-icon green">
+                                🌱
+                            </div>
+
+                        </div>
+
+                        <div class="metric-change positive">
+                            ↑ 3.2%
+                            <span>
+                                vs last week
+                            </span>
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill health-progress"></div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Soil Moisture -->
+
+                    <article class="dashboard-card metric-card">
+
+                        <div class="metric-card-top">
+
+                            <div>
+
+                                <span class="card-label">
+                                    SOIL MOISTURE
+                                </span>
+
+                                <h3>
+                                    68%
+                                </h3>
+
+                            </div>
+
+                            <div class="metric-card-icon blue">
+                                💧
+                            </div>
+
+                        </div>
+
+                        <div class="metric-change positive">
+                            Optimal
+                            <span>
+                                for current crops
+                            </span>
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill moisture-progress"></div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Crop Yield -->
+
+                    <article class="dashboard-card metric-card">
+
+                        <div class="metric-card-top">
+
+                            <div>
+
+                                <span class="card-label">
+                                    EXPECTED YIELD
+                                </span>
+
+                                <h3>
+                                    7.8 t
+                                </h3>
+
+                            </div>
+
+                            <div class="metric-card-icon orange">
+                                🌾
+                            </div>
+
+                        </div>
+
+                        <div class="metric-change positive">
+                            ↑ 8.7%
+                            <span>
+                                projected
+                            </span>
+                        </div>
+
+                        <div class="mini-bars">
+
+                            <span style="height: 35%;"></span>
+                            <span style="height: 50%;"></span>
+                            <span style="height: 42%;"></span>
+                            <span style="height: 65%;"></span>
+                            <span style="height: 58%;"></span>
+                            <span style="height: 78%;"></span>
+                            <span style="height: 90%;"></span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Water Usage -->
+
+                    <article class="dashboard-card metric-card">
+
+                        <div class="metric-card-top">
+
+                            <div>
+
+                                <span class="card-label">
+                                    WATER SAVED
+                                </span>
+
+                                <h3>
+                                    18%
+                                </h3>
+
+                            </div>
+
+                            <div class="metric-card-icon cyan">
+                                ♒
+                            </div>
+
+                        </div>
+
+                        <div class="metric-change positive">
+                            ↑ 4.1%
+                            <span>
+                                this month
+                            </span>
+                        </div>
+
+                        <div class="water-drops">
+
+                            <span class="drop active">
+                                ●
+                            </span>
+
+                            <span class="drop active">
+                                ●
+                            </span>
+
+                            <span class="drop active">
+                                ●
+                            </span>
+
+                            <span class="drop active">
+                                ●
+                            </span>
+
+                            <span class="drop">
+                                ●
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =========================================
+                 MIDDLE GRID
+            ========================================== -->
+
+                <section class="dashboard-grid">
+
+
+                    <!-- =====================================
+                     CROP PERFORMANCE
+                ====================================== -->
+
+                    <article class="dashboard-card crop-performance-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    CROP PERFORMANCE
+                                </span>
+
+                                <h2>
+                                    Field performance
+                                </h2>
+
+                            </div>
+
+
+                            <button class="card-menu" aria-label="More options">
+                                ⋮
+                            </button>
+
+                        </div>
+
+
+                        <!-- Chart -->
+
+                        <div class="chart-container">
+
+                            <div class="chart-y-axis">
+
+                                <span>
+                                    100%
+                                </span>
+
+                                <span>
+                                    75%
+                                </span>
+
+                                <span>
+                                    50%
+                                </span>
+
+                                <span>
+                                    25%
+                                </span>
+
+                                <span>
+                                    0%
+                                </span>
+
+                            </div>
+
+
+                            <div class="chart-area">
+
+                                <div class="chart-grid-lines">
+
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+
+                                </div>
+
+
+                                <svg class="performance-chart" viewBox="0 0 600 230" preserveAspectRatio="none">
+
+                                    <defs>
+
+                                        <linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+
+                                            <stop offset="0%" stop-opacity="0.3" />
+
+                                            <stop offset="100%" stop-opacity="0" />
+
+                                        </linearGradient>
+
+                                    </defs>
+
+
+                                    <path class="chart-area-fill" d="
+                                    M0 180
+                                    C60 170 75 130 125 140
+                                    C180 150 195 110 245 118
+                                    C300 128 320 82 370 92
+                                    C420 100 445 60 485 70
+                                    C530 80 550 45 600 30
+                                    L600 230
+                                    L0 230
+                                    Z
+                                    " />
+
+
+                                    <path class="chart-line" d="
+                                    M0 180
+                                    C60 170 75 130 125 140
+                                    C180 150 195 110 245 118
+                                    C300 128 320 82 370 92
+                                    C420 100 445 60 485 70
+                                    C530 80 550 45 600 30
+                                    " />
+
+                                </svg>
+
+
+                                <div class="chart-x-axis">
+
+                                    <span>
+                                        Week 1
+                                    </span>
+
+                                    <span>
+                                        Week 2
+                                    </span>
+
+                                    <span>
+                                        Week 3
+                                    </span>
+
+                                    <span>
+                                        Week 4
+                                    </span>
+
+                                    <span>
+                                        Week 5
+                                    </span>
+
+                                    <span>
+                                        Week 6
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-legend">
+
+                            <span>
+                                <i></i>
+                                Crop health
+                            </span>
+
+                            <span>
+                                Updated today
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =====================================
+                     WEATHER
+                ====================================== -->
+
+                    <article class="dashboard-card weather-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    WEATHER
+                                </span>
+
+                                <h2>
+                                    Today's conditions
+                                </h2>
+
+                            </div>
+
+                            <button class="card-menu" aria-label="Weather options">
+                                ⋮
+                            </button>
+
+                        </div>
+
+
+                        <div class="current-weather">
+
+                            <div class="weather-large-icon">
+                                ☀️
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    27°C
+                                </strong>
+
+                                <span>
+                                    Clear skies
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-details">
+
+                            <div>
+
+                                <span>
+                                    Humidity
+                                </span>
+
+                                <strong>
+                                    64%
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Wind
+                                </span>
+
+                                <strong>
+                                    12 km/h
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Rain
+                                </span>
+
+                                <strong>
+                                    10%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-alert">
+
+                            <span>
+                                💡
+                            </span>
+
+                            <p>
+                                Low rainfall expected today.
+                                Irrigation can follow the normal
+                                schedule.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =========================================
+                 BOTTOM GRID
+            ========================================== -->
+
+                <section class="dashboard-grid bottom-grid">
+
+
+                    <!-- =====================================
+                     AI RECOMMENDATION
+                ====================================== -->
+
+                    <article class="dashboard-card recommendation-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    AI RECOMMENDATION
+                                </span>
+
+                                <h2>
+                                    What should you do?
+                                </h2>
+
+                            </div>
+
+                            <span class="ai-status">
+                                ● AI READY
+                            </span>
+
+                        </div>
+
+
+                        <div class="recommendation">
+
+                            <div class="recommendation-icon">
+                                💧
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    IRRIGATION
+                                </span>
+
+                                <h3>
+                                    Delay irrigation by 6 hours
+                                </h3>
+
+                                <p>
+                                    Soil moisture is currently at
+                                    68% and rainfall probability is
+                                    low. Your crops can safely wait.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="recommendation-footer">
+
+                            <span>
+                                Confidence
+                                <strong>
+                                    92%
+                                </strong>
+                            </span>
+
+                            <a href="irrigation.html">
+                                View irrigation plan →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =====================================
+                     ALERTS
+                ====================================== -->
+
+                    <article class="dashboard-card alerts-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    ALERTS
+                                </span>
+
+                                <h2>
+                                    Farm notifications
+                                </h2>
+
+                            </div>
+
+                            <button class="view-all-btn">
+                                View all
+                            </button>
+
+                        </div>
+
+
+                        <div class="alert-list">
+
+
+                            <div class="farm-alert">
+
+                                <span class="alert-icon warning">
+                                    !
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Irrigation reminder
+                                    </strong>
+
+                                    <p>
+                                        Field B will need water
+                                        tomorrow morning.
+                                    </p>
+
+                                </div>
+
+                                <time>
+                                    2h
+                                </time>
+
+                            </div>
+
+
+                            <div class="farm-alert">
+
+                                <span class="alert-icon success">
+                                    ✓
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Crop health improved
+                                    </strong>
+
+                                    <p>
+                                        Wheat field health increased
+                                        by 4.2%.
+                                    </p>
+
+                                </div>
+
+                                <time>
+                                    5h
+                                </time>
+
+                            </div>
+
+
+                            <div class="farm-alert">
+
+                                <span class="alert-icon info">
+                                    i
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Market update
+                                    </strong>
+
+                                    <p>
+                                        Wheat prices increased by
+                                        3.8% today.
+                                    </p>
+
+                                </div>
+
+                                <time>
+                                    8h
+                                </time>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Dashboard JavaScript -->
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

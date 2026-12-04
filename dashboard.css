@@ -1,0 +1,1793 @@
+/* =========================================================
+   AGRIAI — DASHBOARD STYLES
+   File: frontend/css/dashboard.css
+========================================================= */
+
+
+/* =========================================================
+   01. VARIABLES
+========================================================= */
+
+:root {
+
+    --dashboard-bg: #07110d;
+    --sidebar-bg: #09150f;
+    --card-bg: #0d1b13;
+    --card-bg-hover: #112319;
+
+    --green: #72d572;
+    --green-light: #9bea91;
+    --green-dark: #3c914d;
+
+    --blue: #67b7e8;
+    --cyan: #65d6d0;
+    --orange: #e9a95f;
+    --red: #e27676;
+
+    --text-main: #f2f7f3;
+    --text-secondary: #a6b6ac;
+    --text-muted: #687a70;
+
+    --border: rgba(255, 255, 255, 0.07);
+    --border-light: rgba(255, 255, 255, 0.1);
+
+    --sidebar-width: 255px;
+
+    --radius: 16px;
+
+    --shadow:
+        0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   02. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+
+    background: var(--dashboard-bg);
+
+    color: var(--text-main);
+
+    line-height: 1.5;
+
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--green);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   03. APPLICATION
+========================================================= */
+
+.dashboard-app {
+    min-height: 100vh;
+
+    display: flex;
+}
+
+
+/* =========================================================
+   04. SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: var(--sidebar-width);
+
+    padding: 26px 16px 18px;
+
+    background:
+        linear-gradient(180deg,
+            #0a1710 0%,
+            #08130d 100%);
+
+    border-right: 1px solid var(--border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 1000;
+}
+
+
+/* =========================================================
+   05. LOGO
+========================================================= */
+
+.sidebar-logo {
+    padding: 0 10px;
+
+    margin-bottom: 34px;
+}
+
+.logo {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 1.25rem;
+
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 9px;
+
+    background: var(--green);
+
+    color: #07110d;
+
+    box-shadow:
+        0 0 25px rgba(114, 213, 114, 0.18);
+}
+
+.logo-text span {
+    color: var(--green);
+}
+
+
+/* =========================================================
+   06. FARM SELECTOR
+========================================================= */
+
+.farm-selector {
+    padding: 0 8px;
+
+    margin-bottom: 28px;
+}
+
+.farm-selector-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--text-muted);
+
+    font-size: 0.58rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.14em;
+}
+
+.farm-selector-btn {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 9px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid var(--border);
+
+    color: var(--text-main);
+
+    text-align: left;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.farm-selector-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+
+    border-color: var(--border-light);
+}
+
+.farm-avatar {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(135deg,
+            #355d3b,
+            #193621);
+
+    color: var(--green-light);
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+}
+
+.farm-info {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.farm-info strong {
+    font-size: 0.72rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.farm-info small {
+    color: var(--text-muted);
+
+    font-size: 0.58rem;
+
+    margin-top: 2px;
+}
+
+.farm-arrow {
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   07. NAVIGATION
+========================================================= */
+
+.dashboard-nav {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.nav-section-title {
+    margin: 14px 11px 8px;
+
+    color: #506157;
+
+    font-size: 0.55rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+.dashboard-nav-link {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    min-height: 40px;
+
+    padding: 9px 11px;
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.7rem;
+
+    font-weight: 500;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.dashboard-nav-link:hover {
+    background: rgba(255, 255, 255, 0.035);
+
+    color: var(--text-main);
+
+    transform: translateX(2px);
+}
+
+.dashboard-nav-link.active {
+    background:
+        linear-gradient(90deg,
+            rgba(114, 213, 114, 0.13),
+            rgba(114, 213, 114, 0.035));
+
+    color: var(--green-light);
+}
+
+.dashboard-nav-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+
+    width: 2px;
+
+    border-radius: 4px;
+
+    background: var(--green);
+}
+
+.nav-icon {
+    width: 20px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: inherit;
+
+    font-size: 0.88rem;
+}
+
+
+/* =========================================================
+   08. SIDEBAR BOTTOM
+========================================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-help {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px;
+
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+
+    font-size: 0.68rem;
+
+    border-radius: 9px;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.sidebar-help:hover {
+    color: var(--text-secondary);
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.sidebar-help>span {
+    width: 20px;
+    height: 20px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    font-size: 0.58rem;
+}
+
+.sidebar-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 11px 8px;
+
+    border-top: 1px solid var(--border);
+}
+
+.user-avatar,
+.header-avatar {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #263d2d;
+
+    color: var(--green-light);
+
+    font-size: 0.62rem;
+
+    font-weight: 800;
+}
+
+.user-info {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+}
+
+.user-info strong {
+    font-size: 0.67rem;
+}
+
+.user-info small {
+    color: var(--text-muted);
+
+    font-size: 0.56rem;
+}
+
+.user-menu-btn {
+    background: transparent;
+
+    color: var(--text-muted);
+
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   09. MAIN CONTENT
+========================================================= */
+
+.dashboard-main {
+    width: calc(100% - var(--sidebar-width));
+
+    margin-left: var(--sidebar-width);
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   10. HEADER
+========================================================= */
+
+.dashboard-header {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    min-height: 82px;
+
+    padding: 17px 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background:
+        rgba(7, 17, 13, 0.88);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-heading>span {
+    color: var(--text-muted);
+
+    font-size: 0.55rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+}
+
+.dashboard-heading h1 {
+    margin-top: 2px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 1.15rem;
+
+    letter-spacing: -0.025em;
+}
+
+.dashboard-header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+.header-weather {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding-right: 15px;
+
+    border-right: 1px solid var(--border);
+}
+
+.weather-symbol {
+    font-size: 1.2rem;
+}
+
+.header-weather div {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.header-weather strong {
+    font-size: 0.72rem;
+}
+
+.header-weather small {
+    color: var(--text-muted);
+
+    font-size: 0.55rem;
+}
+
+.notification-btn {
+    position: relative;
+
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid var(--border);
+
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+}
+
+.notification-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.notification-dot {
+    position: absolute;
+
+    top: 7px;
+    right: 7px;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 0 3px var(--dashboard-bg);
+}
+
+.header-avatar {
+    border: 1px solid rgba(114, 213, 114, 0.15);
+
+    cursor: pointer;
+}
+
+.dashboard-menu-btn {
+    display: none;
+}
+
+
+/* =========================================================
+   11. CONTENT
+========================================================= */
+
+.dashboard-content {
+    width: min(1500px, 100%);
+
+    margin: 0 auto;
+
+    padding: 30px 34px 60px;
+}
+
+
+/* =========================================================
+   12. AI BANNER
+========================================================= */
+
+.ai-banner {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px 22px;
+
+    margin-bottom: 18px;
+
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(100deg,
+            rgba(114, 213, 114, 0.09),
+            rgba(114, 213, 114, 0.025));
+
+    border: 1px solid rgba(114, 213, 114, 0.13);
+
+    overflow: hidden;
+}
+
+.ai-banner::after {
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    right: -100px;
+    top: -110px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(114, 213, 114, 0.12),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+.ai-banner-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: rgba(114, 213, 114, 0.13);
+
+    color: var(--green);
+
+    font-size: 1.25rem;
+}
+
+.ai-banner-content {
+    flex: 1;
+}
+
+.ai-banner-content>span {
+    color: var(--green-light);
+
+    font-size: 0.52rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+}
+
+.ai-banner-content h2 {
+    margin-top: 2px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 0.9rem;
+}
+
+.ai-banner-content p {
+    margin-top: 2px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.65rem;
+}
+
+.ai-banner-action {
+    position: relative;
+
+    z-index: 2;
+
+    color: var(--green-light);
+
+    font-size: 0.65rem;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.ai-banner-action:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   13. CARDS
+========================================================= */
+
+.dashboard-card {
+    position: relative;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.dashboard-card:hover {
+    border-color: var(--border-light);
+}
+
+.card-label {
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 0.53rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.13em;
+}
+
+.card-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 21px 0;
+}
+
+.card-header h2 {
+    margin-top: 3px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 0.9rem;
+
+    letter-spacing: -0.015em;
+}
+
+.card-menu {
+    width: 27px;
+    height: 27px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    color: var(--text-muted);
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   14. METRIC GRID
+========================================================= */
+
+.metric-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 14px;
+}
+
+.metric-card {
+    min-height: 172px;
+
+    padding: 19px 20px;
+}
+
+.metric-card-top {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+}
+
+.metric-card h3 {
+    margin-top: 6px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 1.7rem;
+
+    letter-spacing: -0.04em;
+}
+
+.metric-card-icon {
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+}
+
+.metric-card-icon.green {
+    background: rgba(114, 213, 114, 0.09);
+}
+
+.metric-card-icon.blue {
+    background: rgba(103, 183, 232, 0.09);
+}
+
+.metric-card-icon.orange {
+    background: rgba(233, 169, 95, 0.09);
+}
+
+.metric-card-icon.cyan {
+    background: rgba(101, 214, 208, 0.09);
+}
+
+.metric-change {
+    margin-top: 7px;
+
+    font-size: 0.61rem;
+
+    font-weight: 700;
+}
+
+.metric-change span {
+    color: var(--text-muted);
+
+    font-weight: 400;
+
+    margin-left: 3px;
+}
+
+.metric-change.positive {
+    color: var(--green-light);
+}
+
+.progress-bar {
+    width: 100%;
+
+    height: 4px;
+
+    margin-top: 18px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--green);
+}
+
+.health-progress {
+    width: 94%;
+}
+
+.moisture-progress {
+    width: 68%;
+
+    background: var(--blue);
+}
+
+.mini-bars {
+    height: 26px;
+
+    margin-top: 15px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 5px;
+}
+
+.mini-bars span {
+    flex: 1;
+
+    border-radius: 3px 3px 0 0;
+
+    background: rgba(114, 213, 114, 0.28);
+}
+
+.mini-bars span:last-child {
+    background: var(--green);
+}
+
+.water-drops {
+    display: flex;
+
+    gap: 5px;
+
+    margin-top: 15px;
+}
+
+.drop {
+    color: rgba(101, 214, 208, 0.15);
+
+    font-size: 0.9rem;
+}
+
+.drop.active {
+    color: var(--cyan);
+}
+
+
+/* =========================================================
+   15. DASHBOARD GRID
+========================================================= */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.65fr) minmax(300px, 0.85fr);
+
+    gap: 14px;
+
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   16. CROP PERFORMANCE
+========================================================= */
+
+.crop-performance-card {
+    min-height: 380px;
+}
+
+.chart-container {
+    display: flex;
+
+    height: 255px;
+
+    padding: 24px 20px 0;
+}
+
+.chart-y-axis {
+    width: 34px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding-bottom: 27px;
+
+    color: var(--text-muted);
+
+    font-size: 0.5rem;
+
+    text-align: right;
+}
+
+.chart-area {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.chart-grid-lines {
+    position: absolute;
+
+    inset: 0 0 28px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+.chart-grid-lines span {
+    width: 100%;
+
+    height: 1px;
+
+    background:
+        rgba(255, 255, 255, 0.045);
+}
+
+.performance-chart {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 0;
+
+    width: 100%;
+
+    height: calc(100% - 28px);
+
+    overflow: visible;
+}
+
+.chart-area-fill {
+    fill:
+        url(#chartGradient);
+}
+
+.chart-line {
+    fill: none;
+
+    stroke: var(--green);
+
+    stroke-width: 2.5;
+
+    vector-effect: non-scaling-stroke;
+
+    filter:
+        drop-shadow(0 0 5px rgba(114, 213, 114, 0.25));
+}
+
+.chart-x-axis {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--text-muted);
+
+    font-size: 0.48rem;
+}
+
+.chart-legend {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 21px 17px;
+
+    color: var(--text-muted);
+
+    font-size: 0.55rem;
+}
+
+.chart-legend span:first-child {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.chart-legend i {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+}
+
+
+/* =========================================================
+   17. WEATHER
+========================================================= */
+
+.weather-card {
+    min-height: 380px;
+}
+
+.current-weather {
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    padding: 27px 21px 20px;
+}
+
+.weather-large-icon {
+    font-size: 2.7rem;
+}
+
+.current-weather div:last-child {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.current-weather strong {
+    font-family: "Manrope", sans-serif;
+
+    font-size: 2rem;
+
+    line-height: 1;
+}
+
+.current-weather span {
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.62rem;
+}
+
+.weather-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    margin: 0 21px;
+
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.weather-details div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding-left: 10px;
+
+    border-left: 1px solid var(--border);
+}
+
+.weather-details div:first-child {
+    padding-left: 0;
+
+    border-left: none;
+}
+
+.weather-details span {
+    color: var(--text-muted);
+
+    font-size: 0.52rem;
+}
+
+.weather-details strong {
+    font-size: 0.68rem;
+}
+
+.weather-alert {
+    display: flex;
+
+    gap: 9px;
+
+    margin: 18px 21px 0;
+
+    padding: 11px;
+
+    border-radius: 10px;
+
+    background: rgba(103, 183, 232, 0.05);
+
+    border: 1px solid rgba(103, 183, 232, 0.08);
+}
+
+.weather-alert span {
+    font-size: 0.8rem;
+}
+
+.weather-alert p {
+    color: var(--text-secondary);
+
+    font-size: 0.58rem;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   18. RECOMMENDATION
+========================================================= */
+
+.recommendation-card {
+    min-height: 255px;
+}
+
+.ai-status {
+    color: var(--green-light);
+
+    font-size: 0.5rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.recommendation {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin: 25px 21px 20px;
+
+    padding: 17px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(100deg,
+            rgba(114, 213, 114, 0.065),
+            rgba(114, 213, 114, 0.02));
+
+    border: 1px solid rgba(114, 213, 114, 0.08);
+}
+
+.recommendation-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: rgba(101, 214, 208, 0.09);
+
+    font-size: 1.1rem;
+}
+
+.recommendation>div:last-child {
+    min-width: 0;
+}
+
+.recommendation>div:last-child>span {
+    color: var(--cyan);
+
+    font-size: 0.5rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+}
+
+.recommendation h3 {
+    margin-top: 3px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 0.83rem;
+}
+
+.recommendation p {
+    max-width: 620px;
+
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.6rem;
+
+    line-height: 1.7;
+}
+
+.recommendation-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 21px;
+}
+
+.recommendation-footer>span {
+    color: var(--text-muted);
+
+    font-size: 0.55rem;
+}
+
+.recommendation-footer strong {
+    color: var(--green-light);
+
+    margin-left: 3px;
+}
+
+.recommendation-footer a {
+    color: var(--green-light);
+
+    font-size: 0.6rem;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   19. ALERTS
+========================================================= */
+
+.alerts-card {
+    min-height: 255px;
+}
+
+.view-all-btn {
+    color: var(--green-light);
+
+    background: transparent;
+
+    font-size: 0.55rem;
+
+    font-weight: 600;
+}
+
+.alert-list {
+    padding: 15px 21px 10px;
+}
+
+.farm-alert {
+    display: grid;
+
+    grid-template-columns: 28px 1fr auto;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.farm-alert:last-child {
+    border-bottom: none;
+}
+
+.alert-icon {
+    width: 25px;
+    height: 25px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 8px;
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+}
+
+.alert-icon.warning {
+    background: rgba(233, 169, 95, 0.09);
+
+    color: var(--orange);
+}
+
+.alert-icon.success {
+    background: rgba(114, 213, 114, 0.09);
+
+    color: var(--green);
+}
+
+.alert-icon.info {
+    background: rgba(103, 183, 232, 0.09);
+
+    color: var(--blue);
+}
+
+.farm-alert div {
+    min-width: 0;
+}
+
+.farm-alert strong {
+    display: block;
+
+    font-size: 0.62rem;
+}
+
+.farm-alert p {
+    margin-top: 2px;
+
+    color: var(--text-muted);
+
+    font-size: 0.53rem;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.farm-alert time {
+    color: var(--text-muted);
+
+    font-size: 0.5rem;
+}
+
+
+/* =========================================================
+   20. TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .dashboard-content,
+    .dashboard-header {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .metric-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   21. MOBILE
+========================================================= */
+
+@media (max-width: 750px) {
+
+    :root {
+        --sidebar-width: 0px;
+    }
+
+    .sidebar {
+        width: 255px;
+
+        transform: translateX(-100%);
+
+        transition:
+            transform 0.3s ease;
+
+        box-shadow:
+            15px 0 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dashboard-main {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .dashboard-header {
+        padding: 14px 16px;
+
+        min-height: 70px;
+    }
+
+    .dashboard-menu-btn {
+        width: 34px;
+        height: 34px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 4px;
+
+        flex-shrink: 0;
+
+        border-radius: 8px;
+
+        background: rgba(255, 255, 255, 0.035);
+
+        border: 1px solid var(--border);
+
+        padding: 7px;
+    }
+
+    .dashboard-menu-btn span {
+        width: 100%;
+
+        height: 2px;
+
+        background: var(--text-secondary);
+
+        border-radius: 5px;
+    }
+
+    .dashboard-heading>span {
+        display: none;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 0.85rem;
+
+        white-space: nowrap;
+    }
+
+    .header-weather {
+        display: none;
+    }
+
+    .dashboard-header-actions {
+        gap: 7px;
+    }
+
+    .dashboard-content {
+        padding: 18px 14px 40px;
+    }
+
+    .ai-banner {
+        align-items: flex-start;
+
+        padding: 15px;
+    }
+
+    .ai-banner-action {
+        display: none;
+    }
+
+    .ai-banner-content p {
+        font-size: 0.57rem;
+    }
+
+    .metric-grid {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 9px;
+    }
+
+    .metric-card {
+        min-height: 150px;
+
+        padding: 15px;
+    }
+
+    .metric-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .metric-card-icon {
+        width: 30px;
+        height: 30px;
+
+        font-size: 0.8rem;
+    }
+
+    .dashboard-grid {
+        gap: 9px;
+    }
+
+    .chart-container {
+        height: 220px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .card-header {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .chart-legend {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .current-weather {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .weather-details {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .weather-alert {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .recommendation {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .recommendation-footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .alert-list {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   22. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading h1 {
+        max-width: 150px;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+
+    .header-avatar {
+        display: none;
+    }
+
+    .farm-alert {
+        grid-template-columns: 27px 1fr;
+
+        align-items: start;
+    }
+
+    .farm-alert time {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   23. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+    }
+
+}

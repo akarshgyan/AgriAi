@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AgriAI — Crop Recommendation
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Crop Recommendation CSS -->
+    <link rel="stylesheet" href="/css/crop-recommendation.css">
+
+</head>
+
+
+<body>
+
+
+    <div class="recommendation-app">
+
+
+        <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+
+                <a href="/" class="logo">
+
+                    <div class="logo-icon">
+                        🌱
+                    </div>
+
+                    <div class="logo-text">
+                        Agri<span>AI</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Farm Selector -->
+
+            <div class="farm-selector">
+
+                <span class="farm-selector-label">
+                    ACTIVE FARM
+                </span>
+
+                <button class="farm-selector-btn" type="button">
+
+                    <div class="farm-avatar">
+                        GV
+                    </div>
+
+                    <div class="farm-info">
+
+                        <strong>
+                            Green Valley Farm
+                        </strong>
+
+                        <small>
+                            24.8 hectares
+                        </small>
+
+                    </div>
+
+                    <span class="farm-arrow">
+                        ›
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav class="dashboard-nav">
+
+                <span class="nav-section-title">
+                    MAIN
+                </span>
+
+
+                <a href="/dashboard" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        ▦
+                    </span>
+
+                    Dashboard
+
+                </a>
+
+
+                <a href="/crop-recommendation" class="dashboard-nav-link active">
+
+                    <span class="nav-icon">
+                        🌾
+                    </span>
+
+                    Crop Recommendation
+
+                </a>
+
+
+                <a href="#" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        💧
+                    </span>
+
+                    Smart Irrigation
+
+                </a>
+
+
+                <a href="#" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        🩺
+                    </span>
+
+                    Crop Health
+
+                </a>
+
+
+                <span class="nav-section-title">
+                    FARM
+                </span>
+
+
+                <a href="#" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        🗺️
+                    </span>
+
+                    Fields
+
+                </a>
+
+
+                <a href="#" class="dashboard-nav-link">
+
+                    <span class="nav-icon">
+                        📊
+                    </span>
+
+                    Analytics
+
+                </a>
+
+            </nav>
+
+
+            <!-- Sidebar Bottom -->
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+
+                    <span>
+                        ?
+                    </span>
+
+                    Help & Support
+
+                </div>
+
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+                        AG
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>
+                            Farm Manager
+                        </strong>
+
+                        <small>
+                            Administrator
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+        <main class="recommendation-main">
+
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div class="header-left">
+
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </button>
+
+
+                    <div>
+
+                        <span class="header-kicker">
+                            AGRICULTURAL INTELLIGENCE
+                        </span>
+
+                        <h1>
+                            Crop Recommendation
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <button class="notification-btn" type="button" aria-label="Notifications">
+                        🔔
+                    </button>
+
+
+                    <div class="header-avatar">
+                        AG
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- CONTENT -->
+
+            <section class="recommendation-content">
+
+
+                <!-- INTRO -->
+
+                <div class="intro-section">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            AI-POWERED AGRICULTURE
+                        </span>
+
+                        <h2>
+                            Find the right crop
+                            <span>
+                                for your field.
+                            </span>
+                        </h2>
+
+                        <p>
+                            Enter your soil and environmental
+                            conditions. AgriAI will analyze the
+                            data and recommend the crop most
+                            suitable for your field.
+                        </p>
+
+                    </div>
+
+
+                    <div class="ai-status">
+
+                        <span class="status-dot"></span>
+
+                        AI MODEL ONLINE
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MAIN GRID -->
+
+                <div class="recommendation-layout">
+
+
+                    <!-- =================================================
+                     INPUT CARD
+                ================================================== -->
+
+                    <div class="input-card">
+
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <span class="card-kicker">
+                                    FIELD PARAMETERS
+                                </span>
+
+                                <h3>
+                                    Enter field conditions
+                                </h3>
+
+                            </div>
+
+
+                            <span class="step-number">
+                                01
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- SOIL -->
+
+                        <div class="input-section">
+
+                            <h4>
+                                Soil Composition
+                            </h4>
+
+
+                            <div class="input-grid">
+
+
+                                <!-- Nitrogen -->
+
+                                <div class="input-group">
+
+                                    <label for="nitrogen">
+                                        Nitrogen
+                                        <span>
+                                            (N)
+                                        </span>
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="nitrogen" type="number" min="0" step="0.1" placeholder="e.g. 90">
+
+                                        <span>
+                                            kg/ha
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Phosphorus -->
+
+                                <div class="input-group">
+
+                                    <label for="phosphorus">
+                                        Phosphorus
+                                        <span>
+                                            (P)
+                                        </span>
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="phosphorus" type="number" min="0" step="0.1" placeholder="e.g. 42">
+
+                                        <span>
+                                            kg/ha
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Potassium -->
+
+                                <div class="input-group">
+
+                                    <label for="potassium">
+                                        Potassium
+                                        <span>
+                                            (K)
+                                        </span>
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="potassium" type="number" min="0" step="0.1" placeholder="e.g. 43">
+
+                                        <span>
+                                            kg/ha
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- pH -->
+
+                                <div class="input-group">
+
+                                    <label for="ph">
+                                        Soil pH
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="ph" type="number" min="0" max="14" step="0.1" placeholder="e.g. 6.5">
+
+                                        <span>
+                                            pH
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ENVIRONMENT -->
+
+                        <div class="input-section">
+
+                            <h4>
+                                Environmental Conditions
+                            </h4>
+
+
+                            <div class="input-grid">
+
+
+                                <!-- Temperature -->
+
+                                <div class="input-group">
+
+                                    <label for="temperature">
+                                        Temperature
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="temperature" type="number" step="0.1" placeholder="e.g. 20.8">
+
+                                        <span>
+                                            °C
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Humidity -->
+
+                                <div class="input-group">
+
+                                    <label for="humidity">
+                                        Humidity
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="humidity" type="number" min="0" max="100" step="0.1"
+                                            placeholder="e.g. 82">
+
+                                        <span>
+                                            %
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Rainfall -->
+
+                                <div class="input-group">
+
+                                    <label for="rainfall">
+                                        Rainfall
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <input id="rainfall" type="number" min="0" step="0.1" placeholder="e.g. 202">
+
+                                        <span>
+                                            mm
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ERROR -->
+
+                        <div class="form-error" id="formError"></div>
+
+
+
+                        <!-- ANALYZE -->
+
+                        <button class="analyze-btn" id="analyzeBtn" type="button">
+
+                            <span class="btn-icon">
+                                ✦
+                            </span>
+
+                            Analyze Field
+
+                            <span class="btn-arrow">
+                                →
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                     RESULT CARD
+                ================================================== -->
+
+                    <div class="result-card">
+
+
+                        <!-- EMPTY -->
+
+                        <div class="result-empty" id="resultEmpty">
+
+                            <div class="result-orbit">
+
+                                <span>
+                                    🌱
+                                </span>
+
+                            </div>
+
+
+                            <span class="result-kicker">
+                                AI ANALYSIS
+                            </span>
+
+
+                            <h3>
+                                Your recommendation
+                                will appear here.
+                            </h3>
+
+
+                            <p>
+                                Provide your field conditions
+                                and let the AI model determine
+                                which crop is best suited
+                                for your farm.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- LOADING -->
+
+                        <div class="result-loading" id="resultLoading">
+
+                            <div class="loading-spinner"></div>
+
+                            <span>
+                                ANALYZING FIELD
+                            </span>
+
+                            <p>
+                                AI is evaluating soil,
+                                temperature, humidity
+                                and rainfall...
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- SUCCESS -->
+
+                        <div class="result-success" id="resultSuccess">
+
+
+                            <div class="result-top">
+
+                                <div>
+
+                                    <span class="result-kicker">
+                                        AI RECOMMENDATION
+                                    </span>
+
+                                    <h3>
+                                        Best crop for your field
+                                    </h3>
+
+                                </div>
+
+
+                                <div class="result-check">
+                                    ✓
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- CROP -->
+
+                            <div class="crop-result">
+
+                                <div class="crop-icon">
+                                    🌾
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        RECOMMENDED CROP
+                                    </span>
+
+                                    <h2 id="recommendedCrop">
+                                        —
+                                    </h2>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- CONFIDENCE -->
+
+                            <div class="confidence-section">
+
+                                <div class="confidence-header">
+
+                                    <span>
+                                        MODEL CONFIDENCE
+                                    </span>
+
+                                    <strong id="confidenceValue">
+                                        0%
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="confidence-bar">
+
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- EXPLANATION -->
+
+                            <div class="result-explanation">
+
+                                <span>
+                                    WHY THIS CROP?
+                                </span>
+
+                                <p id="recommendationText">
+                                    Your AI recommendation
+                                    explanation will appear here.
+                                </p>
+
+                            </div>
+
+
+
+                            <!-- RESET -->
+
+                            <button class="new-analysis-btn" id="newAnalysisBtn" type="button">
+                                ← Start a new analysis
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INFO -->
+
+                <div class="info-strip">
+
+
+                    <div>
+
+                        <span class="info-icon">
+                            🧪
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Soil analysis
+                            </strong>
+
+                            <p>
+                                Uses N, P, K and pH
+                                conditions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="info-icon">
+                            ☁️
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Climate analysis
+                            </strong>
+
+                            <p>
+                                Considers temperature,
+                                humidity and rainfall.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+    <script src="/js/crop-recommendation.js"></script>
+
+
+</body>
+
+</html>
